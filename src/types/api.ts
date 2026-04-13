@@ -4,30 +4,34 @@ export type RunStatus =
   | "ANALYZING"
   | "AWAITING_APPROVAL"
   | "CODING"
-  | "SUPERVISING"
+  | "PULL_REQUEST_CREATED"
+  | "MAILING"
   | "COMPLETE"
   | "FAILED";
 
 export type Priority = "LOW" | "MEDIUM" | "HIGH";
 
 export interface PipelineRun {
-  id: string;
+  runId: string;
+  pipelineName: string | null;
   status: RunStatus;
-  transcriptFileId: string;
-  transcriptFileName: string;
+  transcript: {
+    transcriptFileId: string;
+    transcriptFileName: string;
+  };
   meetingDate: string | null;
   errorMessage: string | null;
+  pullRequestUrl: string | null;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface Requirement {
   id: string;
-  run?: PipelineRun;
+  runId?: string;
   title: string;
   description: string;
   priority: Priority;
-  affectedFiles: string[];
   acceptanceCriteria: string[];
   rawSpec: string;
   createdAt: string;
@@ -41,4 +45,16 @@ export interface CreateRunRequest {
 export interface ApprovalRequest {
   reviewerEmail: string;
   notes?: string;
+  repoFullName?: string;
+}
+
+export interface UploadResponse {
+  runId: string;
+}
+
+export interface UpdateRequirementRequest {
+  title: string;
+  description: string;
+  priority: Priority;
+  acceptanceCriteria: string[];
 }

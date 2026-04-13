@@ -5,7 +5,8 @@ import type { RunStatus } from "@/types/api";
 const STATUSES_WITH_REQUIREMENTS: RunStatus[] = [
   "AWAITING_APPROVAL",
   "CODING",
-  "SUPERVISING",
+  "PULL_REQUEST_CREATED",
+  "MAILING",
   "COMPLETE",
   "FAILED",
 ];
