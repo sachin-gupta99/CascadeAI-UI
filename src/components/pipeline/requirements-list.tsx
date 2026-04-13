@@ -1,10 +1,14 @@
 import { RequirementCard } from "./requirement-card";
-import type { Requirement } from "@/types/api";
+import type { Requirement, RunStatus } from "@/types/api";
 
 export function RequirementsList({
   requirements,
+  runId,
+  runStatus,
 }: {
   requirements: Requirement[];
+  runId: string;
+  runStatus: RunStatus;
 }) {
   if (requirements.length === 0) {
     return (
@@ -20,7 +24,7 @@ export function RequirementsList({
         Requirements ({requirements.length})
       </h3>
       {requirements.map((req) => (
-        <RequirementCard key={req.id} requirement={req} />
+        <RequirementCard key={req.id} requirement={req} runId={runId} runStatus={runStatus} />
       ))}
     </div>
   );

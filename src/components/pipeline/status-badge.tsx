@@ -28,9 +28,14 @@ const STATUS_CONFIG: Record<
     className:
       "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300",
   },
-  SUPERVISING: {
-    label: "Supervising",
+  MAILING: {
+    label: "Mailing",
     className: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900 dark:text-cyan-300",
+  },
+  PULL_REQUEST_CREATED: {
+    label: "Pull Request",
+    className:
+      "bg-teal-100 text-teal-700 dark:bg-teal-900 dark:text-teal-300",
   },
   COMPLETE: {
     label: "Complete",
@@ -46,7 +51,8 @@ const STATUS_CONFIG: Record<
 export function StatusBadge({ status }: { status: RunStatus }) {
   const config = STATUS_CONFIG[status];
   return (
-    <Badge variant="secondary" className={config.className}>
+    <Badge variant="secondary" className={`${config.className} gap-1.5 items-center`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-current" />
       {config.label}
     </Badge>
   );
