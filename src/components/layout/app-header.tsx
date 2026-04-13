@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export function AppHeader() {
   const location = useLocation();
@@ -39,6 +40,10 @@ export function AppHeader() {
             Dashboard
           </Link>
         </nav>
+
+        <div className="ml-auto">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
