@@ -1,73 +1,98 @@
-# React + TypeScript + Vite
+# CascadeAI UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web interface for CascadeAI — an AI-powered pipeline that automates software development workflows from meeting transcripts to pull requests.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+CascadeAI processes meeting transcripts through a multi-stage pipeline:
 
-## React Compiler
+1. **Transcribe** — audio transcription
+2. **Analyze** — meeting content analysis
+3. **Extract requirements** — identify software requirements with priorities
+4. **Approval** — human review and approval of extracted requirements
+5. **Code generation** — AI-generated code from approved requirements
+6. **Pull request** — automatic PR creation and verification
+7. **Notification** — email notification to senior engineers
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This UI provides visibility and control over pipeline runs, requirement management, and approval workflows.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19** with TypeScript
+- **Vite** — build tooling
+- **Tailwind CSS 4** — styling
+- **TanStack React Query** — data fetching and caching
+- **React Router 7** — client-side routing
+- **shadcn/ui** — component library
+- **Lucide React** — icons
+- **Sonner** — toast notifications
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js 18+
+- Backend API running at `http://localhost:8080/api/v1` (configurable via `VITE_API_BASE_URL` env var)
+
+### Installation
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Opens at `http://localhost:5173` by default.
+
+### Build
+
+```bash
+npm run build
+```
+
+### Preview Production Build
+
+```bash
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+```
+src/
+├── api/                    # HTTP client and API endpoint definitions
+├── components/
+│   ├── layout/             # App header, page container
+│   ├── pipeline/           # Pipeline-specific components (stepper, run cards,
+│   │                         requirement cards, approval/PR actions, file upload)
+│   ├── shared/             # Reusable states (loading, empty, error)
+│   └── ui/                 # shadcn/ui base components
+├── hooks/                  # React Query hooks for runs, requirements, mutations
+├── lib/                    # Utility functions
+├── pages/                  # Route pages (dashboard, run detail)
+├── types/                  # TypeScript interfaces for API models
+├── App.tsx                 # Root layout
+├── router.tsx              # Route definitions
+├── main.tsx                # Entry point with QueryClient setup
+└── index.css               # Tailwind CSS imports
+```
+
+## Features
+
+- Upload meeting transcripts via drag-and-drop
+- Monitor pipeline progress through a visual stepper
+- View and edit extracted requirements with priority levels
+- Approve or reject requirements with reviewer attribution
+- Verify or reject auto-generated pull requests
+- Real-time status updates with auto-refresh
+- Dark mode support
