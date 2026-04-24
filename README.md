@@ -96,3 +96,10 @@ src/
 - Verify or reject auto-generated pull requests
 - Real-time status updates with auto-refresh
 - Dark mode support
+
+## Related Repositories
+
+CascadeAI is a multi-repo project. See the other components:
+
+- [**CascadeAI-Agents**](https://github.com/sachin-gupta99/CascadeAI-Agents) — Python AI agent pipeline — multi-stage agents (transcript, requirements, coding, PR, email) powered by LLMs and coordinated through Redis Streams
+- [**CascadeAI-Orchestrator**](https://github.com/sachin-gupta99/CascadeAI-Orchestrator) — Spring Boot orchestrator — coordinates AI agents via Redis Streams with human-in-the-loop approval gates and a REST API
